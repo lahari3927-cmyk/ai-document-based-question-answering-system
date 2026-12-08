@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Document Question Answering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <h1>Ask your document</h1>
+  <p class="sub">Upload a PDF, Word or text file, then ask in English, Tamil, Telugu or Hindi. Every answer shows the page it came from.</p>
+  <span id="aiStatus" class="status"></span>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <label class="drop" id="drop">
+      <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md" hidden>
+      <strong>Choose a document</strong>
+      <span>or drag it here (PDF, DOCX, TXT, up to 25 MB)</span>
+    </label>
+    <div id="docInfo" class="doc-info" hidden></div>
+    <section id="suggestBox" hidden>
+      <h2>Try asking</h2>
+      <div id="suggestions" class="suggestions"></div>
+    </section>
+  </aside>
+
+  <section class="chat">
+    <div id="messages" class="messages">
+      <p class="empty">Upload a document to start. Suggested questions appear once it is read.</p>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <div class="seg" role="radiogroup" aria-label="Answer style">
+          <button type="button" class="on" data-mode="simple" aria-pressed="true">Simple</button>
+          <button type="button" data-mode="detailed" aria-pressed="false">Detailed</button>
+        </div>
+        <select id="language" aria-label="Question language">
+          <option value="auto">Language: detect</option>
+          <option value="en">English</option>
+          <option value="ta">தமிழ் Tamil</option>
+          <option value="te">తెలుగు Telugu</option>
+          <option value="hi">हिन्दी Hindi</option>
+        </select>
+      </div>
+      <div class="ask">
+        <button type="button" id="micBtn" class="mic" aria-label="Ask by voice" title="Ask by voice">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+        </button>
+        <input id="question" type="text" placeholder="Ask a question about the document" autocomplete="off" disabled>
+        <button type="button" id="askBtn" class="primary" disabled>Ask</button>
+      </div>
+      <p id="micHint" class="hint" hidden></p>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
